@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>번역 기록 | 아젤리아 만화방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ec; --ink:#2b2320; --red:#c8102e; --blue:#0b4da2; --yellow:#f2b705;
+  --pink:#f7c6cf; --sky:#cfe3f5; --line:#e4d9c3; --navy:#1d2f4f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+.dancheong{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--yellow) 40px 80px,var(--blue) 80px 120px,#fff 120px 160px,#222 160px 200px)}
+
+/* header / nav */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5vw;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.logo{font-family:"Gowun Batang",serif;font-weight:700;font-size:1.4rem;color:var(--red);text-decoration:none}
+.logo small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:.65rem;color:var(--blue);letter-spacing:.15em}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+nav a{display:block;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500}
+nav a:hover,nav a.on{background:var(--pink)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:26px;height:3px;background:var(--red);border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:640px){
+  .hamburger{display:flex}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:4px solid var(--yellow);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{border-radius:0;padding:14px 5vw;border-bottom:1px solid var(--line)}
+}
+
+/* page title */
+.page-title{background:var(--navy);color:#fff;text-align:center;padding:40px 5vw 34px;position:relative;overflow:hidden}
+.page-title::before{content:'번역 · 飜譯 · 번역';position:absolute;left:0;right:0;bottom:-10px;font-family:"Gowun Batang",serif;font-size:4.5rem;opacity:.06;white-space:nowrap;line-height:1}
+.page-title h1{font-family:"Gowun Batang",serif;font-size:2.2rem;color:var(--yellow);position:relative}
+.page-title p{opacity:.85;margin-top:6px;position:relative;font-size:.95rem}
+
+/* layout */
+.layout{max-width:1060px;margin:40px auto 64px;padding:0 5vw;display:flex;gap:32px;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.sidebar-col{flex:1;min-width:200px}
+.back-link{display:inline-block;color:var(--red);text-decoration:none;font-weight:700;font-size:.9rem;margin-bottom:24px;border-bottom:2px solid transparent}
+.back-link:hover{border-color:var(--red)}
+
+/* sidebar */
+.sidebar-block{background:#fff;border:2px solid var(--line);border-radius:6px;box-shadow:4px 4px 0 var(--pink);padding:20px;position:sticky;top:90px}
+.sidebar-block h3{font-family:"Gowun Batang",serif;font-size:1rem;color:var(--red);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sidebar-link{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:500;padding:10px 6px;border-bottom:1px dashed var(--line);transition:background .2s,padding-left .2s,color .2s}
+.sidebar-link:last-child{border-bottom:none}
+.sidebar-link::before{content:'▶';font-size:.6rem;color:var(--blue);flex-shrink:0}
+.sidebar-link:hover{background:var(--sky);color:var(--blue);padding-left:12px}
+
+/* note card */
+.note-card{background:#fff;border:2px solid var(--line);border-radius:6px;box-shadow:5px 5px 0 var(--sky);margin-bottom:32px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.note-card:hover{box-shadow:7px 7px 0 var(--yellow);transform:translate(-2px,-2px)}
+.note-header{background:var(--navy);color:#fff;padding:16px 24px;display:flex;align-items:flex-start;gap:16px}
+.note-number{background:var(--yellow);color:var(--navy);font-weight:700;font-size:.85rem;border-radius:50%;width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.note-jp{font-size:1.1rem;line-height:1.6}
+.note-jp small{display:block;font-size:.75rem;opacity:.65;margin-top:2px;letter-spacing:.05em}
+.note-ko{background:var(--red);color:#fff;padding:14px 24px 14px 64px;font-family:"Gowun Batang",serif;font-size:1.15rem;font-weight:700;line-height:1.6;position:relative}
+.note-ko::before{content:'🇰🇷';position:absolute;left:22px;top:50%;transform:translateY(-50%);font-size:1.2rem}
+.toggle-btn{background:none;border:none;border-top:1px solid var(--line);color:var(--navy);cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700;padding:12px 24px;width:100%;text-align:left;display:flex;align-items:center;gap:8px}
+.toggle-btn:hover{background:var(--paper)}
+.toggle-btn .arrow{margin-left:auto;font-size:.7rem}
+.note-body{display:none;padding:20px 24px}
+.note-body.open{display:block}
+.breakdown-title{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--blue);margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.word-row{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:start}
+.word-row+.word-row{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px}
+.word-ko{font-family:"Gowun Batang",serif;font-weight:700;color:var(--red);font-size:1.02rem;line-height:1.5}
+.word-desc{font-size:.9rem;line-height:1.75}
+.jp-ref{opacity:.7;font-size:.83rem}
+.grammar{display:inline-block;background:var(--sky);color:var(--navy);border-radius:3px;font-size:.72rem;font-weight:700;padding:1px 8px;margin-left:4px;vertical-align:middle}
+
+/* footer */
+footer{text-align:center;padding:28px 5vw;background:#fff;border-top:1px solid var(--line);font-size:.85rem;color:#6b5f58}
+.footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.footer-links a{color:var(--blue);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.revealed{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .layout{flex-direction:column}
+  .sidebar-col{width:100%}
+  .sidebar-block{position:static}
+  .word-row{grid-template-columns:1fr;gap:2px}
+  .note-header{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="dancheong"></div>
+<header>
+  <a class="logo" href="index.html">아젤리아 만화방<small>AZALEA CREATIVE ROOM</small></a>
+  <button class="hamburger" id="hamburger" aria-label="메뉴"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">홈</a></li>
+      <li><a class="on" href="translation.html">번역 기록</a></li>
+      <li><a href="blog.html">블로그</a></li>
+      <li><a href="gallery.html">갤러리</a></li>
+      <li><a href="contact.html">문의</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-title">
+  <h1>📜 번역 노트</h1>
+  <p>일본어 원문 → 한국어 번역 + 단어·문법 해설</p>
+</div>
+<div class="dancheong" style="height:6px"></div>
+
+<div class="layout">
+  <div class="main-col">
+    <a class="back-link" href="index.html">← 홈</a>
+
+    <!-- NOTE ★ 소설 번역 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">★</div>
+        <div class="note-jp">
+          「私の人生は、その瞬間から始まったような気がする。」
+          <small>小説翻訳 / 소설 번역</small>
+        </div>
+      </div>
+      <div class="note-ko">「내 인생은 그 순간부터 시작된 것 같아.」</div>
+      <button class="toggle-btn" onclick="toggleNote(this)"><span>🔍 단어와 문법 해설</span><span class="arrow">▼</span></button>
+      <div class="note-body">
+        <div class="breakdown-title">단어 해설</div>
+        <div class="word-row">
+          <div class="word-ko">내 인생은</div>
+          <div class="word-desc">「私の人生は」<br><em>내</em> は <em>나의</em>（私の）の縮約形。<em>인생</em> = 人生、<em>은</em> は主題を示す助詞。</div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">그 순간부터</div>
+          <div class="word-desc">「その瞬間から」<br><em>그</em> = その、<em>순간</em> = 瞬間、<em>부터</em> = 〜から（起点）。<span class="grammar">助詞 부터</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">시작된</div>
+          <div class="word-desc">「始まった（〜）」<br><em>시작되다</em>（始まる）の過去連体形。<span class="grammar">-ㄴ 連体形</span><br><span class="jp-ref">시작하다 は「始める（他動詞）」、시작되다 は「始まる」。ここは人生が自然に始まるので 되다 を使う。</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">것 같아</div>
+          <div class="word-desc">「〜ような気がする」<br><em>것 같다</em> は推量・曖昧な断定。語尾 <em>-아</em> はくだけた丁寧でない口調（반말）。<span class="grammar">것 같다</span><br><span class="jp-ref">です・ます調にするなら <em>것 같아요</em>。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE 1 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">1</div>
+        <div class="note-jp">
+          「よし！河童を捕まえて一攫千金目指すぞ！」
+          <small>원문 / 일본어 대사</small>
+        </div>
+      </div>
+      <div class="note-ko">「좋아! 갓파를 잡아서 일확천금을 노릴 거야!」</div>
+      <button class="toggle-btn" onclick="toggleNote(this)"><span>🔍 단어와 문법 해설</span><span class="arrow">▼</span></button>
+      <div class="note-body">
+        <div class="breakdown-title">단어 해설</div>
+        <div class="word-row">
+          <div class="word-ko">좋아!</div>
+          <div class="word-desc">「よし！」に近い掛け声。<br><em>좋다</em>（良い）の반말形。気合いを入れる場面で自然。</div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">갓파를 잡아서</div>
+          <div class="word-desc">「河童を捕まえて」<br><em>갓파</em> = 河童（日本語の発音をハングル表記）。<em>를</em> = 〜を、<em>잡다</em> = 捕まえる、<em>-아서</em> = 〜して（順序・原因）。<span class="grammar">-아서/어서</span><br><span class="jp-ref">必要なら <em>일본의 요괴</em>（日本の妖怪）と注記できる。</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">일확천금을</div>
+          <div class="word-desc">「一攫千金を」<br>漢字語なので日本語と同じ並び（一攫千金 → 일확천금）。韓国語でも同じ四字熟語として通じる。</div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">노릴 거야</div>
+          <div class="word-desc">「狙うぞ」<br><em>노리다</em> = 狙う。<em>-ㄹ 거야</em> は未来・意志。<span class="grammar">-ㄹ 거야</span><br><span class="jp-ref">「目指す」は <em>노리다</em>（狙う）で自然。<em>목표로 하다</em> だと硬い。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE 2 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">2</div>
+        <div class="note-jp">
+          「借金作ってなにしてるの？」
+          <small>원문 / 일본어 대사</small>
+        </div>
+      </div>
+      <div class="note-ko">「빚을 져 놓고 뭐 하는 거야?」</div>
+      <button class="toggle-btn" onclick="toggleNote(this)"><span>🔍 단어와 문법 해설</span><span class="arrow">▼</span></button>
+      <div class="note-body">
+        <div class="breakdown-title">단어 해설</div>
+        <div class="word-row">
+          <div class="word-ko">빚을 져</div>
+          <div class="word-desc">「借金を作って」<br><em>빚</em> = 借金、<em>지다</em> = 負う。<em>빚을 지다</em> で「借金を背負う」。<em>-어</em> は連結語尾。<span class="grammar">빚을 지다</span><br><span class="jp-ref">「作る」を直訳した <em>빚을 만들다</em> は不自然。</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">-아/어 놓고</div>
+          <div class="word-desc">「〜しておいて」<br>ある行為をしたまま次に進むニュアンス。ここでは「借金までしておいて」と責める感じが出る。<span class="grammar">-아/어 놓다</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">뭐 하는 거야?</div>
+          <div class="word-desc">「何してるの？」<br><em>뭐</em> は <em>무엇</em>（何）の縮約。<em>하는 거야</em> = している（の）。<em>-는 거야</em> は状況を問いただす言い方。<span class="grammar">-는 거야</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE 3 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">3</div>
+        <div class="note-jp">
+          「あんたなんか人間じゃない」
+          <small>원문 / 일본어 대사</small>
+        </div>
+      </div>
+      <div class="note-ko">「너 같은 건 인간이 아니야.」</div>
+      <button class="toggle-btn" onclick="toggleNote(this)"><span>🔍 단어와 문법 해설</span><span class="arrow">▼</span></button>
+      <div class="note-body">
+        <div class="breakdown-title">단어 해설</div>
+        <div class="word-row">
+          <div class="word-ko">너 같은 건</div>
+          <div class="word-desc">「あんたなんかは」<br><em>너</em> = あなた・お前、<em>같은</em> = 〜のような、<em>건</em> は <em>것은</em> の縮約。<span class="grammar">N 같은 건</span><br><span class="jp-ref">「〜なんか」の見下す響きを <em>같은 건</em> で出している。</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">인간이 아니야</div>
+          <div class="word-desc">「人間じゃない」<br><em>인간</em> = 人間、<em>이 아니다</em> = 〜ではない。<span class="grammar">이/가 아니다</span><br><span class="jp-ref"><em>사람</em> でも訳せるが、<em>인간</em> のほうが突き放した強い言い方になる。</span></div>
+        </div>
+        <div class="word-row">
+          <div class="word-ko">⚠️ 반말を選んだ理由</div>
+          <div class="word-desc">相手を罵る場面なので、丁寧語（<em>-예요</em>）ではなく반말（<em>-아니야</em>）にした。<br><span class="jp-ref">韓国語は相手との関係で語尾が変わるため、キャラ設定に合わせて調整する。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 추가 노트는 여기에 복사해서 늘리기 -->
+  </div>
+
+  <aside class="sidebar-col">
+    <div class="sidebar-block">
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="dancheong" style="height:6px;margin-bottom:14px"></div>
+  <div class="footer-links">
+    <a href="index.html">홈</a>
+    <a href="translation.html">번역 기록</a>
+    <a href="blog.html">블로그</a>
+    <a href="gallery.html">갤러리</a>
+    <a href="contact.html">문의</a>
+  </div>
+  © 2026 Azalea Creative Room · 아젤리아 만화방
+</footer>
+
+<script>
+function toggleNote(btn){
+  var body = btn.nextElementSibling;
+  body.classList.toggle('open');
+  btn.querySelector('.arrow').textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+var hb = document.getElementById('hamburger'), nav = document.getElementById('nav');
+hb.addEventListener('click', function(){ hb.classList.toggle('open'); nav.classList.toggle('open'); });
+nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ hb.classList.remove('open'); nav.classList.remove('open'); }); });
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('revealed'); }); }, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
